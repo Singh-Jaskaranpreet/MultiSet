@@ -4,6 +4,7 @@ import java.util.AbstractCollection;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T>{
@@ -86,6 +87,14 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 
+	public List<T> element()
+	{
+		return null;
+		
+		
+		
+		
+	}
 	@Override
 	public Iterator<T> iterator() {	
 		return new HashMultiSetIterator();
