@@ -94,12 +94,8 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 	public int compare(T o1, T o2) {
-		if(hash.get(o1)<hash.get(o2)) {
-			return 1;
-		}
-		if(hash.get(o1)==hash.get(o2)) {
-			return 0;
-		}
+		if(hash.get(o1)<hash.get(o2)) return 1;
+		if(hash.get(o1)==hash.get(o2)) return 0;
 		return -1;
 	}
 	
