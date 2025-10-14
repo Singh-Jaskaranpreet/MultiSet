@@ -1,13 +1,15 @@
 package pobj.multiset;
 
 import java.util.AbstractCollection;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T>{
+public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T>, Comparator<T>{
 	
 	private HashMap<T,Integer> hash;
 	private int size = 0;
@@ -89,12 +91,19 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 
 	public List<T> element()
 	{
-		return null;
-		
-		
-		
-		
+		return new ArrayList<>(hash.keySet());
 	}
+	
+	public int compare(T o1, T o2) {
+		if(hash.get(o1)>hash.get(o2)) {
+			return 1;
+		}
+		if(hash.get(o1)==hash.get(o2)) {
+			return 0;
+		}
+		return -1;
+	}
+	
 	@Override
 	public Iterator<T> iterator() {	
 		return new HashMultiSetIterator();

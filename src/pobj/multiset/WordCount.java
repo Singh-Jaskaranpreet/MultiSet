@@ -22,7 +22,7 @@ public class WordCount
 	 for (String word : line.split("\\P{L}+")) 
 	 	{
 		 if (word.equals("")) continue; // ignore les mots vides
-	 // TODO: traitement à faire pour le mot word
+	 // TODO: traitement à faire pour le mot word		
 		 }
 	 }
 	  br.close();
