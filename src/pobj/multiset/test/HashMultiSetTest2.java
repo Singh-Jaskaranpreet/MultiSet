@@ -24,6 +24,10 @@ public class HashMultiSetTest2 {
 		m.add("a");
 		assertThrows(IllegalArgumentException.class,() -> { m.add("a",-1); }
 		);
+		
+		
+		
+		
 	}
 	
 	@Test
