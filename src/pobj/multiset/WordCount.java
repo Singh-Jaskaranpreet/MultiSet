@@ -16,7 +16,7 @@ public class WordCount
 	
 	public static void wordcount(MultiSet<String> ms) throws IOException 
 	{
-		 String file = "data/WarAndPeace.txt";
+		 String file = "MonFichier.txt";
 		 BufferedReader br = new BufferedReader(new FileReader(file));
 		 String line;
 		 

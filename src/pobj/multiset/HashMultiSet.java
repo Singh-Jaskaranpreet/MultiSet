@@ -35,6 +35,7 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 			hash.put(e, count);
 		}
 		size += count;
+		assert isConsistent();
 		return true;
 	}
 	public boolean add(T e) {
@@ -44,6 +45,7 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 			hash.put(e, 1);
 		}
 		size++;
+		assert isConsistent();
 		return true;
 		
 	}
@@ -56,8 +58,10 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 			} else {
 				hash.remove(e);
 			}
+			assert isConsistent();
 			return true;
 		} 
+		assert isConsistent();
 		return false;
 	}
 	public boolean remove(Object e, int count) {
@@ -72,8 +76,10 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 				hash.remove(e);
 				size -= nb;
 			}
+			assert isConsistent();
 			return true;
 		} 
+		assert isConsistent();
 		return false;
 	}
 	public int count(T o) {
@@ -85,6 +91,7 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	public void clear() {
 		hash.clear();
 		size = 0;
+		assert isConsistent();
 	}
 	public int size() {
 		return size;
@@ -115,6 +122,14 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 			count--;
 		}
 		return res.toString();
+	}
+	public boolean isConsistent() {
+		int count = 0;
+		for(T it : hash.keySet()) {
+			if(hash.get(it)<1) return false;
+			count += hash.get(it);
+		}
+		return size == count;
 	}
 	
 	@Override
