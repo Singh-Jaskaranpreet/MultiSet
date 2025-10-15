@@ -25,6 +25,7 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 	public boolean add(T e, int count) {
+		if(count < 0) throw new IllegalArgumentException();
 		if(count == 0) {
 			return false;
 		}
@@ -60,6 +61,8 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		return false;
 	}
 	public boolean remove(Object e, int count) {
+		if(count < 0) throw new IllegalArgumentException();
+		if(count == 0) return false;
 		if(hash.containsKey(e)) {
 			int nb = hash.get(e);
 			if(nb > count) {
@@ -97,6 +100,21 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		if(hash.get(o1)<hash.get(o2)) return 1;
 		if(hash.get(o1)==hash.get(o2)) return 0;
 		return -1;
+	}
+	
+	public String toString() {
+		StringBuilder res = new StringBuilder();
+		res.append("[");
+		int count = hash.keySet().size();
+		for(T it : hash.keySet()) {
+			if(count == 1) {
+				res.append(it +":" + hash.get(it) + "]");
+			} else {
+				res.append(it +":" + hash.get(it) + "; ");
+			}
+			count--;
+		}
+		return res.toString();
 	}
 	
 	@Override

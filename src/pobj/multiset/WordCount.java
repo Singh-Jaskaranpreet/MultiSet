@@ -35,8 +35,7 @@ public class WordCount
 		 l1.sort(ms);
 		 
 		 for(int i = 0; i<10; i++) {
-				System.out.println(l1.get(i));
-	
+			System.out.println(l1.get(i));
 		 }
 	}
 	
@@ -50,13 +49,20 @@ public class WordCount
 		WordCount.wordcount(hash);
 		c1.stop();
 		
+		System.out.println(hash.toString());
+		
 		Chrono c2 = new Chrono();
 		WordCount.wordcount(list);
-		c2.stop();
+		c2.stop(); 
+		
+		hash.remove("camion", -25);
 		
 		}
 		catch( IOException e) {
-			System.out.println("Erreur\n");
+			System.out.println(e.getMessage());
+		}
+		catch( IllegalArgumentException e) {
+			System.out.println(e.getMessage());
 		}
 	}
 }
