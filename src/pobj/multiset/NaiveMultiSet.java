@@ -9,12 +9,20 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	
 	private List<T> list;	
 	
-	public NaiveMultiSet() {
+	
+	
+	
+	public NaiveMultiSet() 
+	{
 		list = new ArrayList<T>();
 	}
 	
+	
+	
+	
 	@Override
-	public int compare(T o1, T o2) {
+	public int compare(T o1, T o2) 
+	{
 		int c1 = this.count(o1);
 		int c2 = this.count(o2);
 		if(c2>c1) return 1;
@@ -22,13 +30,21 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 		return -1;
 	}
 
+	
+	
+	
 	@Override
-	public boolean add(T e) {
+	public boolean add(T e) 
+	{
 		return list.add(e);
 	}
 	
+	
+	
+	
 	@Override
-	public boolean add(T e, int count) {
+	public boolean add(T e, int count) 
+	{
 		if(count == 0) {
 			return false;
 		}
@@ -38,13 +54,21 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 		return true;
 	}
 
+	
+	
+	
 	@Override
-	public boolean remove(Object e) {
+	public boolean remove(Object e) 
+	{
 		return list.remove(e);
 	}
 	
+	
+	
+	
 	@Override
-	public boolean remove(Object e, int count) {
+	public boolean remove(Object e, int count) 
+	{
 		boolean t = list.remove(e);
 		for(int i = 0; i<count - 1; i++) {
 			list.remove(e);
@@ -52,6 +76,9 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 		return t;
 	}
 
+	
+	
+	
 	@Override
 	public int count(T o) {
 		if(!list.contains(o)) return 0;
@@ -64,11 +91,19 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 		return count;
 	}
 
+	
+	
+	
+	
 	@Override
-	public int size() {
+	public int size() 
+	{
 		return list.size();
 	}
 
+	
+	
+	
 	@Override
 	public List<T> element() {
 		List<T> l = new ArrayList<T>();
@@ -80,9 +115,23 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 		return l;
 	}
 
+	
+	
+	
+	
 	@Override
 	public Iterator<T> iterator() {
 		return list.iterator();
+	}
+
+	
+	
+//Je sais pas quoi autre verfie car c'est un list ainsi occurence forcement > 0 
+
+	@Override
+	public boolean isConsistent() {
+		
+		return this.size()==list.size();
 	}
 
 }

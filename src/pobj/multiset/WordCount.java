@@ -14,7 +14,7 @@ public class WordCount
 	{}
 	
 	
-	public static void wordcount(MultiSet<String> ms) throws IOException 
+	public static void wordcount(MultiSet<String> ms) throws IOException,IllegalArgumentException,InternalError
 	{
 		 String file = "MonFichier.txt";
 		 BufferedReader br = new BufferedReader(new FileReader(file));
@@ -37,32 +37,57 @@ public class WordCount
 		 for(int i = 0; i<10; i++) {
 			System.out.println(l1.get(i));
 		 }
+		 System.out.println("\n");
 	}
 	
 	public static void main(String[] arg) {
-		MultiSet<String> hash =  new HashMultiSet();
-		MultiSet<String> list =  new NaiveMultiSet();
+		MultiSet<String> hash =  new HashMultiSet<>();
+		MultiSet<String> list =  new NaiveMultiSet<>();
+		
+		MultiSet<String> unchecked_hash = new HashMultiSet<>();
+		MultiSet<String> checked_hash = new MultiSetDecorator<>(new HashMultiSet<>());
+		
+		MultiSet<String> unchecked_list = new NaiveMultiSet<>();
+		MultiSet<String> checked_list = new MultiSetDecorator<>(new NaiveMultiSet<>());
+	
+
+		
 		
 		try {
 
 		Chrono c1 = new Chrono();
 		WordCount.wordcount(hash);
 		c1.stop();
+		System.out.println("\n");
 		
-		System.out.println(hash.toString());
 		
 		Chrono c2 = new Chrono();
 		WordCount.wordcount(list);
 		c2.stop(); 
+		System.out.println("\n");
 		
-		hash.remove("camion", -25);
+		
+	
+		
+		/**
+		WordCount.wordcount(checked_hash);
+		WordCount.wordcount(checked_list);
+		
+		
+		WordCount.wordcount(unchecked_hash);
+		WordCount.wordcount(unchecked_list);
+
+		**/
+		
+		System.out.println("done");
 		
 		}
-		catch( IOException e) {
-			System.out.println(e.getMessage());
+		
+		catch (IOException | IllegalArgumentException  | InternalError e) {
+			System.out.println("\nthe message of remove apple -1  is  " + e.getMessage()+" ....");
 		}
-		catch( IllegalArgumentException e) {
-			System.out.println(e.getMessage());
-		}
+		
+
+		
 	}
 }

@@ -13,18 +13,30 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	private HashMap<T,Integer> hash;
 	private int size = 0;
 	
-	public HashMultiSet() {
+	
+	
+	public HashMultiSet() 
+	{
 		hash = new HashMap<T,Integer>();
 	}
 	
-	public HashMultiSet(Collection<T> obj) {
+	
+	
+	
+	
+	public HashMultiSet(Collection<T> obj) 
+	{
 		hash = new HashMap<T,Integer>();
 		for(T o : obj) {
 			this.add(o);
 		}
 	}
 	
-	public boolean add(T e, int count) {
+	
+	
+	
+	public boolean add(T e, int count) 
+	{
 		if(count < 0) throw new IllegalArgumentException();
 		if(count == 0) {
 			return false;
@@ -38,7 +50,12 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		assert isConsistent();
 		return true;
 	}
-	public boolean add(T e) {
+	
+	
+	
+	
+	public boolean add(T e) 
+	{
 		if(hash.containsKey(e)) {
 			hash.put(e, hash.get(e) + 1);
 		} else {
@@ -49,7 +66,13 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		return true;
 		
 	}
-	public boolean remove(Object e) {
+	
+	
+	
+	
+	
+	public boolean remove(Object e) 
+	{
 		if(hash.containsKey(e)) {
 			int nb = hash.get(e);
 			size--;
@@ -64,7 +87,13 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		assert isConsistent();
 		return false;
 	}
-	public boolean remove(Object e, int count) {
+	
+	
+	
+	
+	
+	public boolean remove(Object e, int count) 
+	{
 		if(count < 0) throw new IllegalArgumentException();
 		if(count == 0) return false;
 		if(hash.containsKey(e)) {
@@ -82,34 +111,59 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		assert isConsistent();
 		return false;
 	}
-	public int count(T o) {
+	
+	
+	
+	
+	
+	public int count(T o) 
+	{
 		if(hash.containsKey(o)) {
 			return hash.get(o);
 		}
 		return 0;
 	}
-	public void clear() {
+	
+	
+	
+	public void clear() 
+	{
 		hash.clear();
 		size = 0;
 		assert isConsistent();
 	}
-	public int size() {
+	
+	
+	
+	public int size() 
+	{
 		return size;
 	}
 	
 
+	
+	
+	
 	public List<T> element()
 	{
 		return new ArrayList<>(hash.keySet());
 	}
 	
-	public int compare(T o1, T o2) {
+	
+	
+	
+	public int compare(T o1, T o2) 
+	{
 		if(hash.get(o1)<hash.get(o2)) return 1;
 		if(hash.get(o1)==hash.get(o2)) return 0;
 		return -1;
 	}
 	
-	public String toString() {
+	
+	
+	
+	public String toString() 
+	{
 		StringBuilder res = new StringBuilder();
 		res.append("[");
 		int count = hash.keySet().size();
@@ -123,21 +177,40 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 		}
 		return res.toString();
 	}
-	public boolean isConsistent() {
+	
+	
+	
+	
+	public boolean isConsistent() 
+	{
 		int count = 0;
-		for(T it : hash.keySet()) {
-			if(hash.get(it)<1) return false;
+		for(T it : hash.keySet()) 
+		{
+			if(hash.get(it)<1) 
+				{
+				return false;
+				} // Vérifie que toutes les valeurs > 0
+			
+			
 			count += hash.get(it);
 		}
 		return size == count;
 	}
 	
+	
+	
 	@Override
-	public Iterator<T> iterator() {	
+	public Iterator<T> iterator() 
+	{	
 		return new HashMultiSetIterator();
 	}
 	
-	private class HashMultiSetIterator implements Iterator<T> {
+	
+	
+	
+	
+	private class HashMultiSetIterator implements Iterator<T> 
+	{
 	    // Itérateur sur les entrées (clé + compteur)
 	    private Iterator<Map.Entry<T, Integer>> it = hash.entrySet().iterator();
 
@@ -145,17 +218,22 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	    private int currentCount = 0;
 	    private T currentElement = null;
 
+	    
 	    @Override
-	    public boolean hasNext() {
+	    public boolean hasNext() 
+	    {
 
-	        if (currentCount > 0) {
+	        if (currentCount > 0)
+	        {
 	            return true;
 	        }
 	        
 	        return it.hasNext();
 	    }
+	    
 	    @Override
-	    public T next() {
+	    public T next() 
+	    {
 	        // Si on n’a plus d’occurrence à retourner pour l’élément courant
 	        if (currentCount == 0) {
 	            Map.Entry<T, Integer> entry = it.next();
@@ -168,6 +246,7 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	        return currentElement;
 	    }
 
+	    
 	}
 
 
