@@ -8,13 +8,26 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Implémentation d'un multi-ensemble (multi-set) basé sur une structure de données HashMap.
+ * 
+ * Un multiensemble est une collection où un élément peut apparaître plusieurs fois.
+ * Cette classe associe à chaque élément un compteur d’occurrences.
+ *
+ * @param <T> le type des éléments stockés dans le multiensemble
+ */
 public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T>{
 	
+	/** Dictionnaire associant chaque élément à son nombre d’occurrences. */
 	private HashMap<T,Integer> hash;
+	
+	/** Nombre total d’éléments (toutes occurrences confondues). */
 	private int size = 0;
 	
 	
-	
+	/**
+     * Construit un multiensemble vide.
+     */
 	public HashMultiSet() 
 	{
 		hash = new HashMap<T,Integer>();
@@ -23,7 +36,11 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Construit un multiensemble contenant tous les éléments d’une collection donnée.
+     *
+     * @param obj la collection à copier
+     */
 	public HashMultiSet(Collection<T> obj) 
 	{
 		hash = new HashMap<T,Integer>();
@@ -34,7 +51,14 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Ajoute plusieurs occurrences d’un élément au multiensemble.
+     *
+     * @param e     l’élément à ajouter
+     * @param count le nombre d’occurrences à ajouter
+     * @return {@code true} si le multiensemble a été modifié
+     * @throws IllegalArgumentException si {@code count} est négatif
+     */
 	public boolean add(T e, int count) 
 	{
 		if(count < 0) throw new IllegalArgumentException();
@@ -53,7 +77,12 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Ajoute une seule occurrence d’un élément au multiensemble.
+     *
+     * @param e l’élément à ajouter
+     * @return {@code true} si le multiensemble a été modifié
+     */
 	public boolean add(T e) 
 	{
 		if(hash.containsKey(e)) {
@@ -70,7 +99,12 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Supprime une occurrence d’un élément du multiensemble.
+     *
+     * @param e l’élément à supprimer
+     * @return {@code true} si l’élément était présent et a été supprimé, {@code false} sinon
+     */
 	public boolean remove(Object e) 
 	{
 		if(hash.containsKey(e)) {
@@ -91,7 +125,14 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Supprime un nombre donné d’occurrences d’un élément.
+     *
+     * @param e     l’élément à supprimer
+     * @param count le nombre d’occurrences à retirer
+     * @return {@code true} si le multiensemble a été modifié
+     * @throws IllegalArgumentException si {@code count} est négatif
+     */
 	public boolean remove(Object e, int count) 
 	{
 		if(count < 0) throw new IllegalArgumentException();
@@ -115,7 +156,12 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Renvoie le nombre d’occurrences d’un élément donné.
+     *
+     * @param o l’élément à compter
+     * @return le nombre d’occurrences de {@code o}, ou 0 s’il n’est pas présent
+     */
 	public int count(T o) 
 	{
 		if(hash.containsKey(o)) {
@@ -125,7 +171,9 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 	
-	
+	/**
+     * Supprime tous les éléments du multiensemble.
+     */
 	public void clear() 
 	{
 		hash.clear();
@@ -134,7 +182,11 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 	
-	
+	/**
+     * Renvoie le nombre total d’occurrences (tous éléments confondus).
+     *
+     * @return la taille totale du multiensemble
+     */
 	public int size() 
 	{
 		return size;
@@ -143,7 +195,11 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 
 	
 	
-	
+	/**
+     * Renvoie la liste des éléments distincts présents dans le multiensemble.
+     *
+     * @return une liste contenant chaque élément unique
+     */
 	public List<T> element()
 	{
 		return new ArrayList<>(hash.keySet());
@@ -151,7 +207,18 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+    * Compare deux éléments selon leur nombre d’occurrences dans le multiensemble.
+    * Renvoie :
+    * 
+    * - 1 si {@code o1} apparaît moins souvent que {@code o2}
+    * - 0 s’ils apparaissent autant de fois
+    * - -1 si {@code o1} apparaît plus souvent que {@code o2}
+    *
+    * @param o1 premier élément
+    * @param o2 second élément
+    * @return un entier représentant l’ordre de comparaison
+    */
 	public int compare(T o1, T o2) 
 	{
 		if(hash.get(o1)<hash.get(o2)) return 1;
@@ -161,7 +228,11 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Retourne une représentation textuelle du multiensemble.
+     *
+     * @return une chaîne du type {@code [elem1:count1; elem2:count2; ...]}
+     */
 	public String toString() 
 	{
 		StringBuilder res = new StringBuilder();
@@ -180,7 +251,15 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Vérifie la cohérence interne de la structure de données.
+     * 
+     * Cette méthode est utilisée dans des assertions pour s’assurer que
+     * toutes les occurrences sont strictement positives et que la somme des
+     * compteurs correspond bien à la taille globale.
+     *
+     * @return {@code true} si la structure est cohérente, {@code false} sinon
+     */
 	public boolean isConsistent() 
 	{
 		int count = 0;
@@ -198,7 +277,12 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	}
 	
 	
-	
+	/**
+     * Retourne un itérateur sur tous les éléments du multiensemble,
+     * incluant les doublons.
+     *
+     * @return un itérateur parcourant toutes les occurrences
+     */
 	@Override
 	public Iterator<T> iterator() 
 	{	
@@ -208,17 +292,25 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	
 	
 	
-	
+	/**
+     * Classe interne gérant l’itération sur les éléments du multiensemble.
+     * Chaque élément est renvoyé autant de fois que son nombre d’occurrences.
+     */
 	private class HashMultiSetIterator implements Iterator<T> 
 	{
 	    // Itérateur sur les entrées (clé + compteur)
 	    private Iterator<Map.Entry<T, Integer>> it = hash.entrySet().iterator();
 
-	   
+	    /** Compte combien d’occurrences restent à retourner pour l’élément courant. */
 	    private int currentCount = 0;
+        /** Élément actuellement en cours d’itération. */
 	    private T currentElement = null;
 
-	    
+	    /**
+         * Vérifie s’il reste des éléments à parcourir.
+         *
+         * @return {@code true} s’il reste des éléments, {@code false} sinon
+         */
 	    @Override
 	    public boolean hasNext() 
 	    {
@@ -231,6 +323,11 @@ public class HashMultiSet<T> extends AbstractCollection<T> implements MultiSet<T
 	        return it.hasNext();
 	    }
 	    
+	    /**
+         * Renvoie le prochain élément du multiensemble (en tenant compte des doublons).
+         *
+         * @return l’élément suivant
+         */
 	    @Override
 	    public T next() 
 	    {

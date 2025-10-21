@@ -16,7 +16,7 @@ public class HashMultiSetTest2 {
     public void setUp() 
     {
         // Tu peux choisir HashMultiSet ou le décorateur
-        m = new HashMultiSet<>();
+        m = new MultiSetDecorator<>(new HashMultiSet<>());
     }
 
     
@@ -44,9 +44,19 @@ public class HashMultiSetTest2 {
     }
 
     
+    @Test
+    public void testRemove1() 
+    {
+        m.add("a", 7);
+        m.remove("a", 2);
+        assertEquals(m.size(), 5);
+        assertFalse(m.remove("d"));
+        m.remove("a");
+        assertEquals(m.size(), 4);
+    }
     
     @Test
-    public void testRemove() 
+    public void testRemove2() 
     {
         m.add("a", 7);
         assertThrows(IllegalArgumentException.class, () -> {
@@ -97,11 +107,20 @@ public class HashMultiSetTest2 {
         m.add("h", 13);
         m.add("a");
         m.add("b", 2);
-        m.remove("h", 4);
         m.add("d");
-        m.remove("b");
         m.add("y", 3);
+        
+        m.remove("h", 4);
+        m.remove("b");
         assertEquals(15, m.size());
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            m.remove("sggf", -123);
+        });
+        
+        assertThrows(IllegalArgumentException.class, () -> {
+            m.add("gs", -11);
+        });
     }
 
     
@@ -111,26 +130,25 @@ public class HashMultiSetTest2 {
     {
         m.add("b", 2);
         m.add("h", 13);
-        m.remove("h", 13);
         m.add("d");
-        m.remove("b");
         m.add("y", 3);
+        
+        m.remove("h", 13);
+        m.remove("b");
 
         assertFalse(m.add("a", 0));
-        assertFalse(m.remove("s", 0));
+        assertFalse(m.remove("s", 3));
         assertEquals(0, m.count("ggsdgsfdg"));
-    }
-
-    
-    
-    @Test
-    public void testAddDecorator() 
-    {
-        MultiSet<String> hash = new MultiSetDecorator<>(m);
-
-        hash.add("a", 2);
-        assertEquals(2, hash.count("a"));
-
-        assertThrows(IllegalArgumentException.class, () -> {hash.add("b", -1);});
+        assertEquals(3,m.element().size());
+        
+        m.remove("y", 123213123);
+        
+        assertEquals(0, m.count("y"));
+        assertEquals(2, m.size());
+        assertEquals(2,m.element().size());
+        
+        m.clear();
+        
+        assertEquals(0, m.size());
     }
 }

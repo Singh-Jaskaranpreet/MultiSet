@@ -3,4 +3,4 @@ shiro:2
 aka:4
 kuro:12
 murasaki:9
-midori:4
+midori:21
