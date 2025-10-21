@@ -1,6 +1,6 @@
-aoi:5
-aka:2
-shiro:4
-kuro:12
+apple:5
+banna:2
+orange:4
+fraise:12
 murasaki:9
 midori:4

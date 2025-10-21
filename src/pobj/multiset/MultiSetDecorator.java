@@ -104,8 +104,13 @@ public class MultiSetDecorator<T> extends AbstractCollection<T> implements Multi
 		decorator.clear();
 	}
 
+	@Override
+	public String toString()
+	{
+		return decorator.toString();
+	}
 
-
+	
 	@Override
 	public boolean isConsistent() 
 	{

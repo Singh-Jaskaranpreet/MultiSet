@@ -8,7 +8,7 @@ public class MultiSetParser {
 	
 	public static MultiSet<String> parse(String fileName) throws InvalidMultiSetFormat{
 	
-        MultiSet<String> multi = new HashMultiSet<>();
+        MultiSet<String> multi = new MultiSetDecorator<>(new HashMultiSet<>());
  
 		try(BufferedReader br = new BufferedReader(new FileReader(fileName))) {
 			

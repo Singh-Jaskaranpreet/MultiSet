@@ -8,7 +8,7 @@ import pobj.multiset.MultiSetParser;
 public class MultiSetParserTest {
 	
 	public static void main(String[] arg) {
-        MultiSet<String> hash =  new HashMultiSet<>();     
+        MultiSet<String> hash;   
 
 
         try {
@@ -17,6 +17,8 @@ public class MultiSetParserTest {
             
             System.out.println("=== DONE ===");
         }
+        
+        
         catch (InvalidMultiSetFormat e) {
             System.out.println("\nException détectée : " + e.getClass().getSimpleName() + " -> " + e.getMessage());
         }
