@@ -61,11 +61,11 @@ public class MultiSetParser {
             }
 
         } catch (IOException e) {
-            System.out.println(new InvalidMultiSetFormat("Erreur I/O", e));
+            new InvalidMultiSetFormat("Erreur I/O", e);
         } catch (IllegalArgumentException e) {
-            System.out.println(new InvalidMultiSetFormat("Argument illégal", e));
+            new InvalidMultiSetFormat("Argument illégal", e);
         } catch (InternalError e) {
-            System.out.println(new InvalidMultiSetFormat("Erreur interne", e));
+            new InvalidMultiSetFormat("Erreur interne", e);
         }
 
         return multi;
