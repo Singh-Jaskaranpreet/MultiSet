@@ -54,7 +54,7 @@ public class MultiSetParser {
                 try {
                     nb = Integer.decode(word[1]);
                 } catch (NumberFormatException e) {
-                    System.out.println(new InvalidMultiSetFormat("Le deuxieme caractere n'est pas un nombre. Ligne concernée : " + line, e));
+                    new InvalidMultiSetFormat("Le deuxieme caractere n'est pas un nombre. Ligne concernée : " + line, e);
                 }
 
                 multi.add(word[0], nb);
