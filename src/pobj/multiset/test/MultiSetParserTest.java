@@ -1,6 +1,5 @@
 package pobj.multiset.test;
 
-import pobj.multiset.HashMultiSet;
 import pobj.multiset.InvalidMultiSetFormat;
 import pobj.multiset.MultiSet;
 import pobj.multiset.MultiSetParser;
