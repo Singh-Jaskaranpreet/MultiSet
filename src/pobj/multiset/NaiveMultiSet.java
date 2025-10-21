@@ -36,7 +36,9 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	@Override
 	public boolean add(T e) 
 	{
-		return list.add(e);
+		boolean test= list.add(e);
+		assert this.isConsistent();
+		return test;
 	}
 	
 	
@@ -45,12 +47,15 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	@Override
 	public boolean add(T e, int count) 
 	{
+		if(count < 0) throw new IllegalArgumentException();
 		if(count == 0) {
 			return false;
 		}
+		
 		for(int i = 0; i<count; i++) {
 			list.add(e);
 		}
+		assert this.isConsistent();
 		return true;
 	}
 
@@ -60,7 +65,9 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	@Override
 	public boolean remove(Object e) 
 	{
-		return list.remove(e);
+		boolean test= list.remove(e);
+		assert this.isConsistent();
+		return test;
 	}
 	
 	
@@ -69,10 +76,12 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	@Override
 	public boolean remove(Object e, int count) 
 	{
+		if(count < 0) throw new IllegalArgumentException();
 		boolean t = list.remove(e);
 		for(int i = 0; i<count - 1; i++) {
 			list.remove(e);
 		}
+		assert this.isConsistent();
 		return t;
 	}
 
@@ -125,8 +134,7 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 	}
 
 	
-	
-//Je sais pas quoi autre verfie car c'est un list ainsi occurence forcement > 0 
+
 
 	@Override
 	public boolean isConsistent() {

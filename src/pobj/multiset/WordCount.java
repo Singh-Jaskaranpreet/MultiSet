@@ -77,7 +77,6 @@ public class WordCount
             WordCount.wordcount(checked_list);
             System.out.println("Fin NaiveMultiSet décoré\n");
 
-
             
             System.out.println("=== DONE ===");
         } 
