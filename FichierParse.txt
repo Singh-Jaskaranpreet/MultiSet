@@ -1,0 +1,6 @@
+aoi:5
+aka:2
+shiro:4
+kuro:12
+murasaki:9
+midori:4

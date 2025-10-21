@@ -8,30 +8,37 @@ public class MultiSetParser {
 	
 	public static MultiSet<String> parse(String fileName) throws InvalidMultiSetFormat{
 	
-        MultiSet<String> multi = new MultiSetDecorator<>(new HashMultiSet<>());
+        MultiSet<String> multi = new HashMultiSet<>();
  
 		try(BufferedReader br = new BufferedReader(new FileReader(fileName))) {
 			
 			String line;
 			String[] word;
-			String mot = "";
 			int nb = 0;
 			while ((line = br.readLine()) != null) { 
 				if(!line.contains(":")) {
 					throw new InvalidMultiSetFormat("Ligne sans ':' "+line);
 				}
-				word = line.split(":\n");
+				
+				word = line.split(":");
 				if(word.length != 2) {
-					throw new InvalidMultiSetFormat("Ligne  "+line);
+					throw new InvalidMultiSetFormat("Ligne ne contenant pas exactement 2 mots. Ligne concerne : "+line);
 				}
 				
+				try {
+					nb = Integer.decode(word[1]);
+				} catch(NumberFormatException e) {
+					System.out.println(new InvalidMultiSetFormat("Erreur I/O", e));
+				}
 				
-				multi.add(mot, nb);
+				multi.add(word[0], nb);
 			}
 	
 			
 		} catch (IOException e) {
 			System.out.println(new InvalidMultiSetFormat("Erreur I/O", e));
+		} catch (IllegalArgumentException e) {
+			System.out.println(new InvalidMultiSetFormat("Argument illegal", e));
 		}
 
         return multi;
