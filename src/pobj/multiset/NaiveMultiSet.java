@@ -130,8 +130,14 @@ public class NaiveMultiSet<T> extends AbstractCollection<T> implements MultiSet<
 
 	@Override
 	public boolean isConsistent() {
-		
-		return this.size()==list.size();
+		int size = 0;
+		for(T e : element()) {
+			if(count(e)<= 0) {
+				return false;
+			}
+			size += count(e);
+		}
+		return this.size()==size;
 	}
 
 }
