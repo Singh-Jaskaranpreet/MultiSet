@@ -1,12 +1,8 @@
 package pobj.multiset;
 
 import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 
 
 public class MultiSetDecorator<T> extends AbstractCollection<T> implements MultiSet<T>
